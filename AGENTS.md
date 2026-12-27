@@ -11,7 +11,7 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/boundary-gate-en.cue --out work/qa/smoke --route tools/routes/boot.txt --smoke` (swap in the `rom/...cue` until a build exists). Title ~f1500; first dialogue ~f2500. Japanese game: confirm = circle.
 - Warp:     `python -X utf8 tools/debug/warp.py <scene>.. [--var BATTLE=n] [--hold N]` -> `work/qa/warp/<scene>/` (cold boot, no debugger; `--list`; `--all --state --jobs 6` regenerates `work/states/<scene>.sstate`; build if present else rom). Scenes: `tools/debug/scenes.tsv` (from `mkscenes.py`); design `docs/re/debug.md`. Never ask the user to play to a scene.
 - Release:  `python -X utf8 tools/release.py` (xdelta vs Track 01 .bin + verify; never publish without the user)
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original disc: `rom/Boundary Gate - Daughter of Kingdom (Japan).cue` + Track 01 (data, MODE2/2352) + Tracks 02-90 (CD audio, untouched). Gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`. Exe `SLPS_009.07` (Pack-In-Video / Victor Interactive, 1997; port of the PC-FX game).
